@@ -9,14 +9,26 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ContactSupport
+import androidx.compose.material.icons.filled.ChevronRight
+import androidx.compose.material.icons.filled.ContactSupport
+import androidx.compose.material.icons.filled.CreditCard
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LocationOn
+import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -26,76 +38,72 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.example.project.ui.component.FactItem
 import com.example.project.ui.theme.ExampleTheme
+import com.example.project.ui.theme.KidsBackground
+import com.example.project.ui.theme.KidsPrimary
+import com.example.project.ui.theme.KidsSecondary
+import com.example.project.ui.theme.KidsTertiary
 
 @Composable
 fun Screen3(
     isActive: Boolean,
     onToggle: () -> Unit
 ) {
-    val animatedColor by animateColorAsState(
-        targetValue = if (isActive) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.secondary,
-        animationSpec = tween(durationMillis = 500)
-    )
-
-    val animatedSize by animateDpAsState(
-        targetValue = if (isActive) 260.dp else 180.dp,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy)
-    )
-
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
-        contentAlignment = Alignment.Center
-    ) {
+    Box(modifier = Modifier.fillMaxSize().background(KidsBackground)) {
         Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(24.dp)
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = 24.dp)
+                .verticalScroll(rememberScrollState())
         ) {
-            Text(
-                text = "АНИМАЦИЯ",
-                style = MaterialTheme.typography.displayMedium.copy(
-                    fontWeight = FontWeight.Black,
-                    color = MaterialTheme.colorScheme.onBackground
-                )
-            )
+            Spacer(modifier = Modifier.height(60.dp))
+            Text("Настройки", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)
 
-            Spacer(modifier = Modifier.weight(1f))
+            Spacer(modifier = Modifier.height(32.dp))
+
+            SettingsItem(Icons.Default.Notifications, "Уведомления", "Обновления по акциям и доставке")
+            SettingsItem(Icons.Default.LocationOn, "Адреса доставки", "Дом, офис, мамин дом")
+            SettingsItem(Icons.Default.CreditCard, "Способы оплаты", "Visa **** 4242")
+            SettingsItem(Icons.Default.ContactSupport, "Центр помощи", "FAQ и чат поддержки")
+            SettingsItem(Icons.Default.Info, "О приложении Flowerly", "Версия 1.0.4 — Сделано с любовью")
+
+            Spacer(modifier = Modifier.height(40.dp))
 
             Surface(
-                modifier = Modifier.size(animatedSize),
-                shape = RoundedCornerShape(if (isActive) 80.dp else 24.dp),
-                color = animatedColor,
-                shadowElevation = if (isActive) 20.dp else 4.dp
+                modifier = Modifier.fillMaxWidth().height(56.dp).clickable { },
+                shape = RoundedCornerShape(16.dp),
+                color = KidsSecondary.copy(alpha = 0.5f)
             ) {
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .clickable { onToggle() },
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = if (isActive) Icons.Default.Favorite else Icons.Default.PlayArrow,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(64.dp)
-                    )
+                Box(contentAlignment = Alignment.Center) {
+                    Text("Выйти", color = KidsPrimary, fontWeight = FontWeight.Bold)
                 }
             }
 
-            Spacer(modifier = Modifier.weight(1f))
-
-            FactItem("✨", "Compose делает анимации очень простыми.")
-            FactItem("🎨", "animateColorAsState плавно меняет цвета.")
-            FactItem("📐", "Spring создает эффект прыгающей пружины.")
-
-            Spacer(modifier = Modifier.height(120.dp))
+            Spacer(modifier = Modifier.height(180.dp))
         }
+    }
+}
+
+@Composable
+fun SettingsItem(icon: ImageVector, title: String, subtitle: String) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(vertical = 12.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(icon, contentDescription = null, tint = KidsPrimary, modifier = Modifier.size(24.dp))
+        Spacer(modifier = Modifier.width(20.dp))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(title, fontWeight = FontWeight.Medium)
+            Text(subtitle, fontSize = 12.sp, color = Color.Gray)
+        }
+        Icon(Icons.Default.ChevronRight, contentDescription = null, tint = KidsTertiary)
     }
 }
 

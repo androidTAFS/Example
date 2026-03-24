@@ -18,5 +18,6 @@ sealed interface Route : NavKey {
     @Serializable
     data object Screen3 : Route
 
-
+    @Serializable
+    data object ProductCard: Route
 }

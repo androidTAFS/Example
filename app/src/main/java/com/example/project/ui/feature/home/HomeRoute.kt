@@ -8,11 +8,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 @Composable
 fun HomeRoute(
     viewModel: HomeViewModel = hiltViewModel(),
+    onClick:() -> Unit
 ) {
     val text by viewModel.text.collectAsStateWithLifecycle()
 
     HomeScreen(
         text = text,
-        onClick = { viewModel.onClick() }
+        onClick = onClick
     )
 }

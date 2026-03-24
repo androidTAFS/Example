@@ -5,6 +5,7 @@ import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.NavKey
 import com.example.project.ui.MainViewModel
+import com.example.project.ui.feature.flower_details.ProductRoute
 import com.example.project.ui.feature.home.HomeRoute
 import com.example.project.ui.feature.screen1.Screen1Route
 import com.example.project.ui.feature.screen2.Screen2Route
@@ -17,7 +18,9 @@ fun rememberEntryProvider(mainViewModel: MainViewModel): (NavKey) -> NavEntry<Na
             NavEntry(key) {
                 when (key) {
                     is Route.Home -> {
-                        HomeRoute()
+                        HomeRoute(
+                            onClick = {mainViewModel.navigateTo(Route.ProductCard)}
+                        )
                     }
 
                     is Route.Screen1 -> {
@@ -30,6 +33,12 @@ fun rememberEntryProvider(mainViewModel: MainViewModel): (NavKey) -> NavEntry<Na
 
                     is Route.Screen3 -> {
                         Screen3Route()
+                    }
+
+                    is Route.ProductCard -> {
+                        ProductRoute(
+                            onBack = {mainViewModel.goBack()}
+                        )
                     }
 
                     else -> {

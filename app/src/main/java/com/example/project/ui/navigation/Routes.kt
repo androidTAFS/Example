@@ -18,5 +18,8 @@ sealed interface Route : NavKey {
     @Serializable
     data object Screen3 : Route
 
+    @Serializable
+    data class FoodItem(val foodItemId: String): Route
+
 
 }

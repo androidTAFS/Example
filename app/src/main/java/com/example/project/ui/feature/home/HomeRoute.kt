@@ -7,12 +7,16 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
 fun HomeRoute(
+    onNavigateToFoodItems: (id: String) -> Unit,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
-    val text by viewModel.text.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
     HomeScreen(
-        text = text,
-        onClick = { viewModel.onClick() }
+        uiState = uiState,
+        onCategoryClick = { viewModel.onCategoryClick(it) },
+        onFoodItemClick = { viewModel.onFoodItemClick(it, { onNavigateToFoodItems(it.categoryId) }) },
+        onSearchQueryChange = { viewModel.onSearchQueryChange(it) },
+        onAddToCart = { viewModel.onAddToCart(it) }
     )
 }

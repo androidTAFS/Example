@@ -12,16 +12,16 @@ class Screen1ViewModel @Inject constructor() : ViewModel() {
     private val _count = MutableStateFlow(0)
     val count = _count.asStateFlow()
 
-    private val _level = MutableStateFlow("Новичок")
+    private val _level = MutableStateFlow("Партнёр")
     val level = _level.asStateFlow()
 
     fun onIncrement() {
         _count.value += 1
         _level.value = when {
-            _count.value > 50 -> "Мастер Кода"
-            _count.value > 20 -> "Профи"
-            _count.value > 10 -> "Ученик"
-            else -> "Новичок"
+            _count.value > 50 -> "Партнёр"
+            _count.value > 20 -> "Партнёр"
+            _count.value > 10 -> "Партнёр"
+            else -> "Партнёр"
         }
     }
 }

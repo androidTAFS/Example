@@ -9,10 +9,12 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeViewModel @Inject constructor() : ViewModel() {
 
-    private val _text = MutableStateFlow("Я был таким")
+    private val _text = MutableStateFlow("Магазин одежды \n" +
+            "Стиль")
     val text = _text.asStateFlow()
 
     fun onClick() {
-        _text.value = "А стал таким"
+        _text.value = "Магазин одежды \n" +
+                "Стиль"
     }
 }

@@ -10,8 +10,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.Home
+import androidx.compose.material.icons.rounded.Person
+import androidx.compose.material.icons.rounded.Pets
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material.icons.rounded.Source
+import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -28,10 +32,10 @@ sealed class BottomNavItem(
     val title: String,
     val icon: ImageVector
 ) {
-    object Home : BottomNavItem(Route.Home, "Home", Icons.Rounded.Home)
-    object Screen1 : BottomNavItem(Route.Screen1, "Screen1", Icons.Rounded.Source)
-    object Screen2 : BottomNavItem(Route.Screen2, "Screen2", Icons.Rounded.Bookmark)
-    object Screen3 : BottomNavItem(Route.Screen3, "Screen3", Icons.Rounded.Settings)
+    object Home : BottomNavItem(Route.Home, "Home", Icons.Rounded.Pets)
+    object Screen1 : BottomNavItem(Route.Screen1, "Screen1", Icons.Rounded.Storefront)
+    object Screen2 : BottomNavItem(Route.Screen2, "Screen2", Icons.Rounded.Search)
+    object Screen3 : BottomNavItem(Route.Screen3, "Screen3", Icons.Rounded.Person)
 
     companion object {
         val items = listOf(Home, Screen1, Screen2, Screen3)
